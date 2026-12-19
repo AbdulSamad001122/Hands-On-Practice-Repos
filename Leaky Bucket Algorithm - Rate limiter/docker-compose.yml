@@ -1,0 +1,14 @@
+services:
+  redis:
+    image: redis:8-alpine
+    container_name: redis-for-leaky-bucket
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+
+    command: redis-server --appendonly yes --requirepass "${REDIS_PASSWORD:?Set REDIS_PASSWORD in .env}"
+    volumes:
+      - redis_data:/data
+
+volumes:
+  redis_data:
