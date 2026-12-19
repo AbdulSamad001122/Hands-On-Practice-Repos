@@ -22,10 +22,10 @@ The API's capacity check counts waiting jobs, not jobs already being processed.
 
 ## Project structure
 
-- `index.ts` starts the Express API and enqueues incoming requests.
-- `queue.ts` defines the queue name and shared Redis connection.
-- `worker.ts` consumes jobs, simulates processing, and sets the worker rate
-  limit.
+- `src/index.ts` starts the Express API and enqueues incoming requests.
+- `src/queue.ts` defines the queue name and shared Redis connection.
+- `src/worker.ts` consumes jobs, simulates processing, and sets the worker
+  rate limit.
 - `docker-compose.yml` runs Redis with persistent data storage.
 - `package.json` contains the build and start scripts.
 
